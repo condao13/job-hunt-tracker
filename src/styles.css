@@ -1,0 +1,405 @@
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #61707f;
+  --border: #e1e5ea;
+  --accent: #0f766e;
+  --accent-soft: #e6f4f2;
+  --danger: #b42318;
+  --ok: #067647;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.75rem;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.topbar nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.topbar nav a.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.muted,
+.hint {
+  color: var(--muted);
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+}
+
+button,
+.button {
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button.primary,
+.button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+button.danger {
+  color: var(--danger);
+  border-color: #f2c4bf;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.link-button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(180px, 1fr));
+  gap: 0.75rem;
+  overflow-x: auto;
+}
+
+.column {
+  background: #eef1f4;
+  border-radius: 10px;
+  padding: 0.75rem;
+  min-height: 12rem;
+}
+
+.column h2 {
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.column ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.count {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.board-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+}
+
+.board-card .company {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.board-card .role {
+  font-size: 0.88rem;
+}
+
+.board-card .meta {
+  color: var(--muted);
+  font-size: 0.78rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.tag {
+  background: #fff4e5;
+  color: #9a5b00;
+  border-radius: 999px;
+  padding: 0 0.45rem;
+  font-size: 0.72rem;
+}
+
+/* Badges */
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  background: #eef1f4;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.badge-applied {
+  background: #e8f1fb;
+  color: #1d4f91;
+}
+.badge-interview {
+  background: #f1ebfb;
+  color: #5b2a9c;
+}
+.badge-offer {
+  background: #e7f6ec;
+  color: var(--ok);
+}
+.badge-rejected {
+  background: #fdeceb;
+  color: var(--danger);
+}
+
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.table th {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.num {
+  text-align: right !important;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Form */
+.form .grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+}
+
+.field {
+  margin-bottom: 0.8rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.82rem;
+  margin: 0.2rem 0 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.status-line {
+  color: var(--muted);
+}
+.status-line.error {
+  color: var(--danger);
+}
+.status-line.ok {
+  color: var(--ok);
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* Stats */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.stat .label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.stat .value {
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.chart {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+}
+
+.chart-label,
+.chart-value {
+  font-size: 13px;
+  fill: var(--text);
+}
+
+.bar {
+  fill: #9aa5b1;
+}
+.bar-applied {
+  fill: #3b82c4;
+}
+.bar-interview {
+  fill: #7c4dbd;
+}
+.bar-offer {
+  fill: #12a150;
+}
+.bar-rejected {
+  fill: #d4574b;
+}
+
+@media (max-width: 720px) {
+  .form .grid-2,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .board {
+    grid-template-columns: repeat(5, 220px);
+  }
+}
+
+/* Connected to the API: account area, login screen, job post import. */
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+.login {
+  max-width: 24rem;
+  margin: 2rem auto;
+}
+.hint {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin: 0.2rem 0 0;
+}
+.import {
+  margin-bottom: 1rem;
+}
+.import summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+.import[open] summary {
+  margin-bottom: 0.75rem;
+}
